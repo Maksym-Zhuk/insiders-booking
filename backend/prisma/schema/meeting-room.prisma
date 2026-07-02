@@ -1,0 +1,13 @@
+model MeetingRoom {
+    id          String  @id @default(uuid())
+    name        String
+    description String?
+    ownerId     String
+
+    owner       User         @relation(fields: [ownerId], references: [id])
+    bookings    Booking[]
+    memberRooms MemberRoom[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}

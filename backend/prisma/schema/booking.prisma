@@ -1,0 +1,17 @@
+model Booking {
+    id            String   @id @default(uuid())
+    userId        String
+    meetingRoomId String
+    startTime     DateTime
+    endTime       DateTime
+    description   String?
+
+    user         User        @relation(fields: [userId], references: [id])
+    meetingRoom  MeetingRoom @relation(fields: [meetingRoomId], references: [id], onDelete: Cascade)
+    participants User[]      @relation("BookingParticipants")
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([meetingRoomId, startTime])
+}
